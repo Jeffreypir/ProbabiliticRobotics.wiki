@@ -1,4 +1,3 @@
-## Referências
 
 - THRUN, Sebastian; BURGARD, Wolfram; DURRANT-WHYTE, Hugh. *Probabilistic Robotics*. MIT Press, 2005.
 - CIFUENTES, Mario; SERRANO, Sergio. *A Survey of Probabilistic Algorithms for Robotics*. Journal of Robotics, v. 22, n. 3, p. 200-214, 2019.
