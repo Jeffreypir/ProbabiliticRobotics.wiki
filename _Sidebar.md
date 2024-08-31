@@ -6,6 +6,6 @@
 * [Metodologia](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Metodologia)
   * [Dados e Linguagem de Programação](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Metodologia#dados-e-linguagem-de-programa%C3%A7%C3%A3o)
   * [Conceitos Básicos de Probabilidade Utilizados na Robótica Probabilística](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Metodologia#conceitos-b%C3%A1sicos-de-probabilidade-utilizados-na-rob%C3%B3tica-probabil%C3%ADstica)
-    * [Estado](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Metodologia#conceitos-b%C3%A1sicos-de-probabilidade-utilizados-na-rob%C3%B3tica-probabil%C3%ADstica)
+    * [Estado](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Metodologia#estado)
     * [As Interações com o Ambiente](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Metodologia#as-intera%C3%A7%C3%B5es-com-o-ambiente)
   * [Aplicação de Robótica Probabilística](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Metodologia#aplica%C3%A7%C3%A3o-de-rob%C3%B3tica-probabil%C3%ADstica)
