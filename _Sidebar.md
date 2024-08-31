@@ -10,3 +10,4 @@
     * [As Interações com o Ambiente](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Metodologia#as-intera%C3%A7%C3%B5es-com-o-ambiente)
   * [Aplicação de Robótica Probabilística](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Metodologia#aplica%C3%A7%C3%A3o-de-rob%C3%B3tica-probabil%C3%ADstica)
 * [Resultado Esperados](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Resultado-Esperados)
+* [Referências](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Refer%C3%AAncias)
