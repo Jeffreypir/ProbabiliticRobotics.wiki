@@ -1,5 +1,3 @@
-## Objetivos
-
 ### Geral
 Implementar e analisar algoritmos probabilísticos/estatísticos por meio da robótica probabilística para melhor adaptabilidade de robôs em diferentes contextos.
 
