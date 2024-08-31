@@ -3,3 +3,4 @@
 * [Objetivos](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Objetivos)
   * [Geral](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Objetivos#geral)
   * [Especificos](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Objetivos#especificos)
+* [Metodologia](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Metodologia)
