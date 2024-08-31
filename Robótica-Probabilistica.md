@@ -1,1 +1,0 @@
-Sejam Bem-Vindo ao wiki de Robótica Probabilistica.
