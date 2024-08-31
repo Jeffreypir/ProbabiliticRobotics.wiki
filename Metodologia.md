@@ -133,4 +133,79 @@ $$
 \end{aligned}
 $$
 
+O algoritmo recebe como entrada a função de crença  $bel(x_{t-1})$  no tempo  $t-1$ , o controle atual $u_t$ e a medição atual $z_t$, tendo como saída a função de crença $bel(x_t)$. Na sua formulação, ocorre uma atualização recursiva com base na $bel(x_{t-1})$ calculada anteriormente. O processo de funcionamento é basicamente dividido em duas etapas. Primeiramente, é realizado o cálculo sobre o estado $x_t$ baseado em  $x_{t-1}$  e no controle $u_t$, obtendo-se o resultado por meio de uma integral. A segunda etapa é conhecida como atualização de medição. Nesse momento, o resultado é multiplicado pela probabilidade da medição  $z_t$  que foi observada.
+
+No funcionamento do algoritmo, é necessária uma condição inicial  $bel(x_0)$  no tempo  $t=0$ . Nesse sentido, podem ocorrer duas possibilidades: primeiramente, caso se conheça o valor de  $x_0$ , então  $bel(x_0)$  deve ser inicializado com uma distribuição de massa concentrando toda a probabilidade no valor $x_0$ e atribuindo zero para qualquer outro valor. Caso não se conheça o valor de $x_0$, então  $bel(x_0)$  pode ser inicializado com uma distribuição uniforme sobre o domínio de  $x_0$ .
+
+Para ilustrar a aplicação do algoritmo de Bayes, será discutido um exemplo de seu funcionamento baseado na situação de um robô que precisa estimar o estado de uma porta por meio de uma câmera. Inicialmente, assumindo que o robô não sabe o estado da porta, será assumida uma probabilidade igual para os dois estados da porta:
+
+$$
+bel(X_0=\text{aberta}) = 0.5 
+$$
+
+$$
+bel(X_0=\text{fechado}) = 0.5
+$$
+
+Em seguida, realiza-se a modelagem do ruído do sensor com base nas seguintes probabilidades:
+
+$$
+p(Z_t=\text{sensorAberta} \,|\, X_t=\text{EstaAberta}) = 0.6
+$$
+
+$$
+p(Z_t=\text{sensorFechado} \,|\, X_t=\text{EstaAberta}) = 0.4
+$$
+
+$$
+p(Z_t=\text{sensorAberta} \,|\, X_t=\text{EstaFechada}) = 0.2
+$$
+
+$$
+p(Z_t=\text{sensorFechado} \,|\, X_t=\text{EstaFechada}) = 0.8
+$$
+
+Essas probabilidades indicam que os sensores do robô são relativamente confiáveis na detecção de uma porta fechada, com uma probabilidade de erro de 0.2. Por outro lado, quando a porta está aberta, o sensor tem uma taxa de erro de 0.4 na medição dos dados. Para completar o modelo, é necessário indicar se o robô terá algum controle para interagir com o ambiente e modificar o estado da porta, seja aberta ou fechada. Dessa forma, quando a porta está aberta, o controle de puxada do robô não desempenhará nenhuma função. A situação do controle de puxada pode ser representada da seguinte forma:
+
+$$
+p(X_t=\text{EstaAberta} \,|\, U_t=\text{puxada}, X_{t-1}=\text{EstaAberta}) = 1
+$$
+
+$$
+p(X_t=\text{EstaFechada} \,|\, U_t=\text{puxada}, X_{t-1}=\text{EstaAberta}) = 0
+$$
+
+Na análise da mudança de estado, quando o estado anterior da porta está aberto, o robô não desempenhará nenhuma função conforme abordado anteriormente. Em outra situação, quando o estado anterior da porta está fechado, a análise pode diferir.
+
+$$
+p(X_t=\text{EstaAberta} \,|\, U_t=\text{puxada}, X_{t-1}=\text{EstaFechada}) = 0.8
+$$
+
+$$
+p(X_t=\text{EstaFechada} \,|\, U_t=\text{puxada}, X_{t-1}=\text{EstaFechada}) = 0.2
+$$
+
+Nessa mudança de estado, percebe-se que há uma chance de 0.8 de erro no controle de puxada. Caso o controle de puxada não desempenhe nenhuma ação, têm-se as seguintes situações:
+
+$$
+p(X_t=\text{EstaAberta} \,|\, U_t=\text{naoFaz}, X_{t-1}=\text{EstaAberta}) = 1
+$$
+
+$$
+p(X_t=\text{EstaFechada} \,|\, U_t=\text{naoFaz}, X_{t-1}=\text{EstaAberta}) = 0
+$$
+
+$$
+p(X_t=\text{EstaAberta} \,|\, U_t=\text{naoFaz}, X_{t-1}=\text{EstaFechada}) = 0
+$$
+
+$$
+p(X_t=\text{EstaFechada} \,|\, U_t=\text{naoFaz}, X_{t-1}=\text{EstaFechada}) = 1
+$$
+
+Nessas situações, como o controle de puxada não está interferindo no ambiente do robô, a probabilidade de mudança de estado é nula.
+
+Tendo finalizados os aspectos relevantes da modelagem probabilística, serão abordados os resultados esperados para o presente estudo.
+
+
 </div>
