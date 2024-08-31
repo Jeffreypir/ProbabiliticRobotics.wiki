@@ -150,57 +150,57 @@ $$
 Em seguida, realiza-se a modelagem do ruído do sensor com base nas seguintes probabilidades:
 
 $$
-p(Z_t=\text{sensorAberta} \,|\, X_t=\text{EstaAberta}) = 0.6
+p(Z_t=\text{sensorAberta} \mid X_t=\text{EstaAberta}) = 0.6
 $$
 
 $$
-p(Z_t=\text{sensorFechado} \,|\, X_t=\text{EstaAberta}) = 0.4
+p(Z_t=\text{sensorFechado} \mid  X_t=\text{EstaAberta}) = 0.4
 $$
 
 $$
-p(Z_t=\text{sensorAberta} \,|\, X_t=\text{EstaFechada}) = 0.2
+p(Z_t=\text{sensorAberta} \mid  X_t=\text{EstaFechada}) = 0.2
 $$
 
 $$
-p(Z_t=\text{sensorFechado} \,|\, X_t=\text{EstaFechada}) = 0.8
+p(Z_t=\text{sensorFechado} \mid  X_t=\text{EstaFechada}) = 0.8
 $$
 
 Essas probabilidades indicam que os sensores do robô são relativamente confiáveis na detecção de uma porta fechada, com uma probabilidade de erro de 0.2. Por outro lado, quando a porta está aberta, o sensor tem uma taxa de erro de 0.4 na medição dos dados. Para completar o modelo, é necessário indicar se o robô terá algum controle para interagir com o ambiente e modificar o estado da porta, seja aberta ou fechada. Dessa forma, quando a porta está aberta, o controle de puxada do robô não desempenhará nenhuma função. A situação do controle de puxada pode ser representada da seguinte forma:
 
 $$
-p(X_t=\text{EstaAberta} \,|\, U_t=\text{puxada}, X_{t-1}=\text{EstaAberta}) = 1
+p(X_t=\text{EstaAberta} \mid U_t=\text{puxada}, X_{t-1}=\text{EstaAberta}) = 1
 $$
 
 $$
-p(X_t=\text{EstaFechada} \,|\, U_t=\text{puxada}, X_{t-1}=\text{EstaAberta}) = 0
+p(X_t=\text{EstaFechada} \mid U_t=\text{puxada}, X_{t-1}=\text{EstaAberta}) = 0
 $$
 
 Na análise da mudança de estado, quando o estado anterior da porta está aberto, o robô não desempenhará nenhuma função conforme abordado anteriormente. Em outra situação, quando o estado anterior da porta está fechado, a análise pode diferir.
 
 $$
-p(X_t=\text{EstaAberta} \,|\, U_t=\text{puxada}, X_{t-1}=\text{EstaFechada}) = 0.8
+p(X_t=\text{EstaAberta} \mid U_t=\text{puxada}, X_{t-1}=\text{EstaFechada}) = 0.8
 $$
 
 $$
-p(X_t=\text{EstaFechada} \,|\, U_t=\text{puxada}, X_{t-1}=\text{EstaFechada}) = 0.2
+p(X_t=\text{EstaFechada} \mid U_t=\text{puxada}, X_{t-1}=\text{EstaFechada}) = 0.2
 $$
 
 Nessa mudança de estado, percebe-se que há uma chance de 0.8 de erro no controle de puxada. Caso o controle de puxada não desempenhe nenhuma ação, têm-se as seguintes situações:
 
 $$
-p(X_t=\text{EstaAberta} \,|\, U_t=\text{naoFaz}, X_{t-1}=\text{EstaAberta}) = 1
+p(X_t=\text{EstaAberta} \mid U_t=\text{naoFaz}, X_{t-1}=\text{EstaAberta}) = 1
 $$
 
 $$
-p(X_t=\text{EstaFechada} \,|\, U_t=\text{naoFaz}, X_{t-1}=\text{EstaAberta}) = 0
+p(X_t=\text{EstaFechada} \mid U_t=\text{naoFaz}, X_{t-1}=\text{EstaAberta}) = 0
 $$
 
 $$
-p(X_t=\text{EstaAberta} \,|\, U_t=\text{naoFaz}, X_{t-1}=\text{EstaFechada}) = 0
+p(X_t=\text{EstaAberta} \mid U_t=\text{naoFaz}, X_{t-1}=\text{EstaFechada}) = 0
 $$
 
 $$
-p(X_t=\text{EstaFechada} \,|\, U_t=\text{naoFaz}, X_{t-1}=\text{EstaFechada}) = 1
+p(X_t=\text{EstaFechada} \mid U_t=\text{naoFaz}, X_{t-1}=\text{EstaFechada}) = 1
 $$
 
 Nessas situações, como o controle de puxada não está interferindo no ambiente do robô, a probabilidade de mudança de estado é nula.
