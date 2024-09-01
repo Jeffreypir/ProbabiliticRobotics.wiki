@@ -19,7 +19,7 @@ $$\sum_x P(X = x) = 1$$
 
 No caso contínuo, a integral da função de densidade de probabilidade é igual a 1, ou seja:
 
-$$\int p(x) dx = 1$$
+$$\int p(x) \, dx = 1$$
 
 No estudo probabilístico, há o conceito de probabilidade conjunta que descreve a probabilidade das variáveis aleatórias \(X\) e \(Y\) assumirem os valores \(x\) e \(y\) respectivamente. Esse conceito é dado por:
 
