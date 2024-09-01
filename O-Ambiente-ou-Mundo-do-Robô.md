@@ -92,12 +92,12 @@ No funcionamento do algoritmo, é necessária uma condição inicial $bel(x_0)$ 
 Para ilustrar a aplicação do algoritmo de Bayes, será discutido um exemplo de seu funcionamento baseado na situação de um robô que precisa estimar o estado de uma porta por meio de uma câmera. Inicialmente, assumindo que o robô não sabe o estado da porta, será assumida uma probabilidade igual para os dois estados da porta:
 
 $$
-bel(X_0=\text{aberta}) = 0.5 
+\begin{aligned}
+    bel(X_0=&\text{aberta}) & = 0.5 \\
+    bel(X_0=&\text{fechado}) & = 0.5
+\end{aligned}
 $$
 
-$$
-bel(X_0=\text{fechado}) = 0.5
-$$
 
 Em seguida, realiza-se a modelagem do ruído do sensor com base nas seguintes probabilidades:
 
@@ -114,23 +114,22 @@ $$
 Essas probabilidades indicam que os sensores do robô são relativamente confiáveis na detecção de uma porta fechada, com uma probabilidade de erro de 0.2. Por outro lado, quando a porta está aberta, o sensor tem uma taxa de erro de 0.4 na medição dos dados. Para completar o modelo, é necessário indicar se o robô terá algum controle para interagir com o ambiente e modificar o estado da porta, seja aberta ou fechada. Dessa forma, quando a porta está aberta, o controle de puxada do robô não desempenhará nenhuma função. A situação do controle de puxada pode ser representada da seguinte forma:
 
 $$
-p(X_t=\text{EstaAberta} \mid U_t=\text{puxada}, X_{t-1}=\text{EstaAberta}) = 1
+\begin{aligned}
+    p(X_t=&\text{EstaAberta}&\mid &U_t=\text{puxada}, &X_{t-1}=\text{EstaAberta}) & = 1 \\
+    p(X_t=&\text{EstaFechada}&\mid &U_t=\text{puxada}, &X_{t-1}=\text{EstaAberta}) & = 0
+\end{aligned}
 $$
 
-$$
-p(X_t=\text{EstaFechada} \mid U_t=\text{puxada}, X_{t-1}=\text{EstaAberta}) = 0
-$$
 
 Na análise da mudança de estado, quando o estado anterior da porta está aberto, o robô não desempenhará nenhuma função conforme abordado anteriormente. Em outra situação, quando o estado anterior da porta está fechado, a análise pode diferir.
 
 $$
-p(X_t=\text{EstaAberta} \mid U_t=\text{puxada}, X_{t-1}=\text{EstaFechada}) = 0.8
+\begin{aligned}
+    p(X_t=&\text{EstaAberta}&\mid &U_t=\text{puxada}, &X_{t-1}=\text{EstaFechada}) & = 0.8 \\
+    p(X_t=&\text{EstaFechada}&\mid &U_t=\text{puxada}, &X_{t-1}=\text{EstaFechada}) & = 0.2
+\end{aligned}
 $$
 
-
-$$
-p(X_t=\text{EstaFechada} \mid U_t=\text{puxada}, X_{t-1}=\text{EstaFechada}) = 0.2
-$$
 
 Nessa mudança de estado, percebe-se que há uma chance de 0.8 de erro no controle de puxada. Caso o controle de puxada não desempenhe nenhuma ação, têm-se as seguintes situações:
 
