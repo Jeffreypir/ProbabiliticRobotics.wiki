@@ -1,8 +1,7 @@
-### Dados e Linguagem de Programação
+
 
 <div align="justify">
 
-Jejjd 
 
 Os dados serão obtidos por meio de sensores da plataforma de prototipagem em Arduino e serão analisados com rigor estatístico. Esses dados serão utilizados para simulações e inferências estatísticas conforme a necessidade da pesquisa.
 
@@ -44,7 +43,7 @@ Os axiomas de probabilidade e a probabilidade condicional permitem determinar os
 
 $$p(x) = \sum_y p(x | y) p(y) \quad \text{(caso discreto)}$$
 
-$$p(y) = \int p(x | y)p(y) \, dy \quad \text{(caso contínuo)}$$
+$$p(y) = \int p(x | y)p(y) \. dy \quad \text{(caso contínuo)}$$
 
 Os resultados da probabilidade total permitem a formulação de importantes equações para a robótica probabilística, conhecidas como regras de Bayes, apresentadas da seguinte forma: para \(p(y) > 0\) tem-se:
 
@@ -128,8 +127,8 @@ p(x | y) = \eta p(y | x)p(x)
             \begin{aligned}
             &Algoritmo Filtro de Bayes (bel(x_{t-1}, u_t, z_t)):& \\
             &for \hspace{0.2cm} all \hspace{0.2cm} x_t \hspace{0.2cm}faça \\
-            &\hspace{0.8cm}\overline{bel}(x_t) = \int p(x_t | u_t, x_{t-1}) \, \text{bel}(x_{t-1}) \, dx_{t-1}& \\
-            &\hspace{0.8cm}bel(x_t) = \eta \, p(z_t | x_t) \, \text{bel}(x_t)& \\ 
+            &\hspace{0.8cm}\overline{bel}(x_t) = \int p(x_t | u_t, x_{t-1}) \. \text{bel}(x_{t-1}) \. dx_{t-1}& \\
+            &\hspace{0.8cm}bel(x_t) = \eta \. p(z_t | x_t) \. \text{bel}(x_t)& \\ 
     &fimfor \\
         &return bel(x_t)&
         \end{aligned}
