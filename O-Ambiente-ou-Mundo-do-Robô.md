@@ -101,19 +101,19 @@ $$
 Em seguida, realiza-se a modelagem do ruído do sensor com base nas seguintes probabilidades:
 
 $$
-p(Z_t=\text{sensorAberta} \,|\, X_t=\text{EstaAberta}) = 0.6
+p(Z_t=\text{sensorAberta} \mid X_t=\text{EstaAberta}) = 0.6
 $$
 
 $$
-p(Z_t=\text{sensorFechado} \,|\, X_t=\text{EstaAberta}) = 0.4
+p(Z_t=\text{sensorFechado} \mid X_t=\text{EstaAberta}) = 0.4
 $$
 
 $$
-p(Z_t=\text{sensorAberta} \,|\, X_t=\text{EstaFechada}) = 0.2
+p(Z_t=\text{sensorAberta} \mid X_t=\text{EstaFechada}) = 0.2
 $$
 
 $$
-p(Z_t=\text{sensorFechado} \,|\, X_t=\text{EstaFechada}) = 0.8
+p(Z_t=\text{sensorFechado} \mid X_t=\text{EstaFechada}) = 0.8
 $$
 
 Essas probabilidades indicam que os sensores do robô são relativamente confiáveis na detecção de uma porta fechada, com uma probabilidade de erro de 0.2. Por outro lado, quando a porta está aberta, o sensor tem uma taxa de erro de 0.4 na medição dos dados. Para completar o modelo, é necessário indicar se o robô terá algum controle para interagir com o ambiente e modificar o estado da porta, seja aberta ou fechada. Dessa forma, quando a porta está aberta, o controle de puxada do robô não desempenhará nenhuma função. A situação do controle de puxada pode ser representada da seguinte forma:
