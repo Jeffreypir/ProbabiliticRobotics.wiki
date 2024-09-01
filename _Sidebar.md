@@ -16,4 +16,4 @@
 * [Referências](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Refer%C3%AAncias)
 
 ## Contato
-* [Autor](jefferson1995mat@gmail.com)
+* [Autor](mailto:jefferson1995mat@gmail.com)
