@@ -1,3 +1,4 @@
+<div align="justify">
 
 - THRUN, Sebastian; BURGARD, Wolfram; DURRANT-WHYTE, Hugh. *Probabilistic Robotics*. MIT Press, 2005.
 - CIFUENTES, Mario; SERRANO, Sergio. *A Survey of Probabilistic Algorithms for Robotics*. Journal of Robotics, v. 22, n. 3, p. 200-214, 2019.
@@ -23,3 +24,5 @@
 - MCCINNIS, Richard. *Data Science from Scratch: First Principles with Python*. 2. ed. Sebastopol: O'Reilly Media, 2019.
 - CLEVELAND, William S. *Visualizing Data*. Hobart: AT&T Bell Laboratories, 1993.
 - WICKHAM, Hadley. *R for Data Science: Import, Tidy, Transform, Visualize, and Model Data*. Sebastopol: O'Reilly Media, 2016.
+
+</div>
