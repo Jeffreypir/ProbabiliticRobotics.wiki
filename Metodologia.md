@@ -2,7 +2,7 @@
 
 <div align="justify">
 
-Jejjd 
+
 
 Os dados serão obtidos por meio de sensores da plataforma de prototipagem em Arduino e serão analisados com rigor estatístico. Esses dados serão utilizados para simulações e inferências estatísticas conforme a necessidade da pesquisa.
 
@@ -44,7 +44,7 @@ Os axiomas de probabilidade e a probabilidade condicional permitem determinar os
 
 $$p(x) = \sum_y p(x | y) p(y) \quad \text{(caso discreto)}$$
 
-$$p(y) = \int p(x | y)p(y) \, dy \quad \text{(caso contínuo)}$$
+$$p(y) = \int p(x | y)p(y)  dy \quad \text{(caso contínuo)}$$
 
 Os resultados da probabilidade total permitem a formulação de importantes equações para a robótica probabilística, conhecidas como regras de Bayes, apresentadas da seguinte forma: para \(p(y) > 0\) tem-se:
 
