@@ -1,4 +1,4 @@
-## O Ambiente ou Mundo do Robô
+
 O ambiente do robô é um sistema dinâmico que possui um estado interno. O robô adquire informações do ambiente por meio de sensores que podem apresentar ruídos que afetam a qualidade das informações obtidas. Além disso, muitas informações são difíceis de serem obtidas, pois muitas variáveis não podem ser medidas de forma adequada pela interação do robô com o mundo. O robô sofre influência do ambiente e, ao mesmo tempo, também pode influenciar o ambiente em que está situado. Nesse sentido, é necessária uma definição mais precisa da interação entre o robô e seu ambiente para que exista uma base de análise sólida.
 
 #### Estado
@@ -73,14 +73,16 @@ A representação $bel(x_t)$ ​é definida como a predição no contexto da fil
 
 Na implementação do algoritmo baseado no cálculo de $bel(x_t)$ e $bel(x_t)$ utiliza-se abordagem descrita na literatura como Filtro de Bayes (THRUN; BURGARD; DURRANT-WHYTE 2005) como se segue:
 
-```markdown
-Algoritmo Filtro de Bayes (bel(x_{t-1}), u_t, z_t):
-    for all x_t faça
-        bel(x_t) = ∫ p(x_t | u_t, x_{t-1}) bel(x_{t-1}) dx_{t-1}
-    bel(x_t) = η p(z_t | x_t) bel(x_t)
-    fimfor
-    return bel(x_t)
-```
+$$
+\begin{aligned}
+&\text{Algoritmo Filtro de Bayes } (\text{bel}(x_{t-1}), u_t, z_t):& \\
+&\text{for all } x_t \text{ faça}& \\
+&\quad \text{bel}(x_t) = \int p(x_t \mid u_t, x_{t-1})  \text{bel}(x_{t-1})  dx_{t-1}& \\
+&\quad \text{bel}(x_t) = \eta  p(z_t \mid x_t)  \text{bel}(x_t)& \\
+&\text{fimfor}& \\
+&\text{return } \text{bel}(x_t)&
+\end{aligned}
+$$
 
 O algoritmo recebe como entrada a função de crença $bel(x_{t-1})$ no tempo $t-1$, o controle atual $u_t$ e a medição atual $z_t$, tendo como saída a função de crença $bel(x_t)$. Na sua formulação, ocorre uma atualização recursiva com base na $bel(x_{t-1})$ calculada anteriormente. O processo de funcionamento é basicamente dividido em duas etapas. Primeiramente, é realizado o cálculo sobre o estado $x_t$ baseado em $x_{t-1}$ e no controle $u_t$, obtendo-se o resultado por meio de uma integral. A segunda etapa é conhecida como atualização de medição. Nesse momento, o resultado é multiplicado pela probabilidade da medição $z_t$ que foi observada.
 
@@ -117,39 +119,39 @@ $$
 Essas probabilidades indicam que os sensores do robô são relativamente confiáveis na detecção de uma porta fechada, com uma probabilidade de erro de 0.2. Por outro lado, quando a porta está aberta, o sensor tem uma taxa de erro de 0.4 na medição dos dados. Para completar o modelo, é necessário indicar se o robô terá algum controle para interagir com o ambiente e modificar o estado da porta, seja aberta ou fechada. Dessa forma, quando a porta está aberta, o controle de puxada do robô não desempenhará nenhuma função. A situação do controle de puxada pode ser representada da seguinte forma:
 
 $$
-p(X_t=\text{EstaAberta} \,|\, U_t=\text{puxada}, X_{t-1}=\text{EstaAberta}) = 1
+p(X_t=\text{EstaAberta} \mid U_t=\text{puxada}, X_{t-1}=\text{EstaAberta}) = 1
 $$
 
 $$
-p(X_t=\text{EstaFechada} \,|\, U_t=\text{puxada}, X_{t-1}=\text{EstaAberta}) = 0
+p(X_t=\text{EstaFechada} \mid U_t=\text{puxada}, X_{t-1}=\text{EstaAberta}) = 0
 $$
 
 Na análise da mudança de estado, quando o estado anterior da porta está aberto, o robô não desempenhará nenhuma função conforme abordado anteriormente. Em outra situação, quando o estado anterior da porta está fechado, a análise pode diferir.
 
 $$
-p(X_t=\text{EstaAberta} \,|\, U_t=\text{puxada}, X_{t-1}=\text{EstaFechada}) = 0.8
+p(X_t=\text{EstaAberta} \mid U_t=\text{puxada}, X_{t-1}=\text{EstaFechada}) = 0.8
 $$
 
 $$
-p(X_t=\text{EstaFechada} \,|\, U_t=\text{puxada}, X_{t-1}=\text{EstaFechada}) = 0.2
+p(X_t=\text{EstaFechada} \mid U_t=\text{puxada}, X_{t-1}=\text{EstaFechada}) = 0.2
 $$
 
 Nessa mudança de estado, percebe-se que há uma chance de 0.8 de erro no controle de puxada. Caso o controle de puxada não desempenhe nenhuma ação, têm-se as seguintes situações:
 
 $$
-p(X_t=\text{EstaAberta} \,|\, U_t=\text{naoFaz}, X_{t-1}=\text{EstaAberta}) = 1
+p(X_t=\text{EstaAberta} \mid U_t=\text{naoFaz}, X_{t-1}=\text{EstaAberta}) = 1
 $$
 
 $$
-p(X_t=\text{EstaFechada} \,|\, U_t=\text{naoFaz}, X_{t-1}=\text{EstaAberta}) = 0
+p(X_t=\text{EstaFechada} \mid U_t=\text{naoFaz}, X_{t-1}=\text{EstaAberta}) = 0
 $$
 
 $$
-p(X_t=\text{EstaAberta} \,|\, U_t=\text{naoFaz}, X_{t-1}=\text{EstaFechada}) = 0
+p(X_t=\text{EstaAberta} \mid U_t=\text{naoFaz}, X_{t-1}=\text{EstaFechada}) = 0
 $$
 
 $$
-p(X_t=\text{EstaFechada} \,|\, U_t=\text{naoFaz}, X_{t-1}=\text{EstaFechada}) = 1
+p(X_t=\text{EstaFechada} \mid  U_t=\text{naoFaz}, X_{t-1}=\text{EstaFechada}) = 1
 $$
 
 Nessas situações, como o controle de puxada não está interferindo no ambiente do robô, a probabilidade de mudança de estado é nula.
