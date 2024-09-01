@@ -76,10 +76,10 @@ Na implementação do algoritmo baseado no cálculo de $bel(x_t)$ e $bel(x_t)$ u
 
 $$
 \begin{aligned}
-&\text{Algoritmo Filtro de Bayes } (\text{bel}(x_{t-1}), u_t, z_t):& \\
+&\text{Algoritmo Filtro de Bayes } \text{bel}(x_{t-1}, u_t, z_t):& \\
 &\text{for all } x_t \text{ faça}& \\
-&\quad \text{bel}(x_t) = \int p(x_t \mid u_t, x_{t-1})  \text{bel}(x_{t-1})  dx_{t-1}& \\
-&\quad \text{bel}(x_t) = \eta  p(z_t \mid x_t)  \text{bel}(x_t)& \\
+&\quad \overline{bel}(x_t) = \int p(x_t \mid u_t, x_{t-1})  \text{bel}(x_{t-1})  dx_{t-1}& \\
+&\quad \text{bel}(x_t) = \eta  p(z_t \mid x_t)  \overline{bel}(x_t)& \\
 &\text{fimfor}& \\
 &\text{return } \text{bel}(x_t)&
 \end{aligned}
@@ -102,20 +102,14 @@ $$
 Em seguida, realiza-se a modelagem do ruído do sensor com base nas seguintes probabilidades:
 
 $$
-p(Z_t=\text{sensorAberta} \mid X_t=\text{EstaAberta}) = 0.6
+\begin{aligned}
+    p(Z_t=&\text{sensorAberta}&\mid &X_t=\text{EstaAberta}) & = 0.6 \\
+    p(Z_t=&\text{sensorFechado}&\mid &X_t=\text{EstaAberta}) & = 0.4 \\
+    p(Z_t=&\text{sensorAberta}&\mid &X_t=\text{EstaFechada}) & = 0.2 \\
+    p(Z_t=&\text{sensorFechado}&\mid &X_t=\text{EstaFechada}) & = 0.8
+\end{aligned}
 $$
 
-$$
-p(Z_t=\text{sensorFechado} \mid X_t=\text{EstaAberta}) = 0.4
-$$
-
-$$
-p(Z_t=\text{sensorAberta} \mid X_t=\text{EstaFechada}) = 0.2
-$$
-
-$$
-p(Z_t=\text{sensorFechado} \mid X_t=\text{EstaFechada}) = 0.8
-$$
 
 Essas probabilidades indicam que os sensores do robô são relativamente confiáveis na detecção de uma porta fechada, com uma probabilidade de erro de 0.2. Por outro lado, quando a porta está aberta, o sensor tem uma taxa de erro de 0.4 na medição dos dados. Para completar o modelo, é necessário indicar se o robô terá algum controle para interagir com o ambiente e modificar o estado da porta, seja aberta ou fechada. Dessa forma, quando a porta está aberta, o controle de puxada do robô não desempenhará nenhuma função. A situação do controle de puxada pode ser representada da seguinte forma:
 
@@ -144,6 +138,24 @@ p(X_t=\text{EstaAberta} \mid U_t=\text{naoFaz}, X_{t-1}=\text{EstaAberta}) = 1
 $$
 
 $$
+Nessa mudança de estado, percebe-se que há uma chance de 0.8 de erro no controle de puxada. Caso o controle de puxada não desempenhe nenhuma ação, têm-se as seguintes situações:
+
+$$
+p(X_t=\text{EstaAberta} \mid U_t=\text{naoFaz}, X_{t-1}=\text{EstaAberta}) = 1
+$$
+
+$$
+p(X_t=\text{EstaFechada} \mid U_t=\text{naoFaz}, X_{t-1}=\text{EstaAberta}) = 0
+$$
+
+$$
+p(X_t=\text{EstaAberta} \mid U_t=\text{naoFaz}, X_{t-1}=\text{EstaFechada}) = 0
+$$
+
+$$
+p(X_t=\text{EstaFechada} \mid  U_t=\text{naoFaz}, X_{t-1}=\text{EstaFechada}) = 1
+$$
+
 p(X_t=\text{EstaFechada} \mid U_t=\text{naoFaz}, X_{t-1}=\text{EstaAberta}) = 0
 $$
 
