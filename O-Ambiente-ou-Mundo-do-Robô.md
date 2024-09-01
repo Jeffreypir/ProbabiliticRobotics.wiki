@@ -1,3 +1,4 @@
+<div align="justify">
 
 O ambiente do robô é um sistema dinâmico que possui um estado interno. O robô adquire informações do ambiente por meio de sensores que podem apresentar ruídos que afetam a qualidade das informações obtidas. Além disso, muitas informações são difíceis de serem obtidas, pois muitas variáveis não podem ser medidas de forma adequada pela interação do robô com o mundo. O robô sofre influência do ambiente e, ao mesmo tempo, também pode influenciar o ambiente em que está situado. Nesse sentido, é necessária uma definição mais precisa da interação entre o robô e seu ambiente para que exista uma base de análise sólida.
 
@@ -158,3 +159,4 @@ Nessas situações, como o controle de puxada não está interferindo no ambient
 
 Tendo finalizados os aspectos relevantes da modelagem probabilística, serão abordados os resultados esperados para o presente estudo.
 
+</div>
