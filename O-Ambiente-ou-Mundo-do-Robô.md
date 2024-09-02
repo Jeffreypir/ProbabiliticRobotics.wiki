@@ -134,32 +134,17 @@ $$
 Nessa mudança de estado, percebe-se que há uma chance de 0.8 de erro no controle de puxada. Caso o controle de puxada não desempenhe nenhuma ação, têm-se as seguintes situações:
 
 $$
-p(X_t=\text{EstaAberta} \mid U_t=\text{naoFaz}, X_{t-1}=\text{EstaAberta}) = 1
+\begin{aligned}
+    p(X_t=&\text{EstaAberta}&\mid &U_t=\text{naoFaz}, &X_{t-1}=\text{EstaAberta}) & = 1 \\
+    p(X_t=&\text{EstaFechada}&\mid &U_t=\text{naoFaz}, &X_{t-1}=\text{EstaAberta}) & = 0 \\
+    p(X_t=&\text{EstaAberta}&\mid &U_t=\text{naoFaz}, &X_{t-1}=\text{EstaFechada}) & = 0 \\
+    p(X_t=&\text{EstaFechada}&\mid &U_t=\text{naoFaz}, &X_{t-1}=\text{EstaFechada}) & = 1 \\
+    p(X_t=&\text{EstaFechada}&\mid &U_t=\text{naoFaz}, &X_{t-1}=\text{EstaAberta}) & = 0 \\
+    p(X_t=&\text{EstaAberta}&\mid &U_t=\text{naoFaz}, &X_{t-1}=\text{EstaFechada}) & = 0 \\
+    p(X_t=&\text{EstaFechada}&\mid &U_t=\text{naoFaz}, &X_{t-1}=\text{EstaFechada}) & = 1
+\end{aligned}
 $$
 
-$$
-p(X_t=\text{EstaFechada} \mid U_t=\text{naoFaz}, X_{t-1}=\text{EstaAberta}) = 0
-$$
-
-$$
-p(X_t=\text{EstaAberta} \mid U_t=\text{naoFaz}, X_{t-1}=\text{EstaFechada}) = 0
-$$
-
-$$
-p(X_t=\text{EstaFechada} \mid  U_t=\text{naoFaz}, X_{t-1}=\text{EstaFechada}) = 1
-$$
-
-$$
-p(X_t=\text{EstaFechada} \mid U_t=\text{naoFaz}, X_{t-1}=\text{EstaAberta}) = 0
-$$
-
-$$
-p(X_t=\text{EstaAberta} \mid U_t=\text{naoFaz}, X_{t-1}=\text{EstaFechada}) = 0
-$$
-
-$$
-p(X_t=\text{EstaFechada} \mid  U_t=\text{naoFaz}, X_{t-1}=\text{EstaFechada}) = 1
-$$
 
 Nessas situações, como o controle de puxada não está interferindo no ambiente do robô, a probabilidade de mudança de estado é nula.
 
