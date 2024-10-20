@@ -147,6 +147,9 @@ $$
 
 
 Nessas situações, como o controle de puxada não está interferindo no ambiente do robô, a probabilidade de mudança de estado é nula.
+
+### Diagram Robótica Probabilistica x Arduíno
+
 Abaixo é dado um resumo dos principais conceitos da robótica probabilística com ênfase em Arduíno.
 
 ```mermaid
