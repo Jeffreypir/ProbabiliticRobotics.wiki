@@ -14,3 +14,5 @@ Na construção e nos testes com robôs, é importante ter uma plataforma de pro
 
 Nesse sentido, o presente trabalho propõe um estudo sobre robótica probabilística e suas aplicações utilizando a plataforma Arduino, por essa área ter um amplo campo de desenvolvimento em diferentes ambientes. Assim, são necessários algoritmos probabilístico-estatísticos robustos para a aplicabilidade de robôs em diferentes tarefas e ambientes.
 </div>
+
+ [Seguinte](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Objetivos)
