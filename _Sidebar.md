@@ -12,6 +12,7 @@
     * [As Interações com o Ambiente](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/O-Ambiente-ou-Mundo-do-Rob%C3%B4#as-intera%C3%A7%C3%B5es-com-o-ambiente)
   * [As Leis de Probabilidade Aplicadas às Variáveis do Robô](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/O-Ambiente-ou-Mundo-do-Rob%C3%B4#as-leis-de-probabilidade-aplicadas-%C3%A0s-vari%C3%A1veis-do-rob%C3%B4)
   * [Aplicação de Robótica Probabilística](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/O-Ambiente-ou-Mundo-do-Rob%C3%B4#aplica%C3%A7%C3%A3o-de-rob%C3%B3tica-probabil%C3%ADstica)
+  * [Diagrama Robótica Probalistica x Arduino](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Diagrama)
 * [Resultado Esperados](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Resultado-Esperados)
 * [Referências](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Refer%C3%AAncias)
 
