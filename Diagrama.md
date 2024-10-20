@@ -12,7 +12,7 @@ graph TD;
     C --> J[Planejamento Robusto];
     C --> K[Autonomia Adaptativa];
 
-    D --> L[SLAM (Mapeamento e Localizacao Simultaneos)];
+    D --> L[SLAM - Mapeamento e Localizacao];
     D --> M[Navegacao com Incertezas];
 
     E --> O[Fusao de Sensores];
@@ -30,5 +30,4 @@ graph TD;
     Arduino --> C;
     Arduino --> D;
     Arduino --> E;
-```
 
