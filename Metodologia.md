@@ -61,3 +61,5 @@ $$
 Essa formulação tem como objetivo deixar evidente que, ao final do processo de aplicação da regra de Bayes, deve-se realizar a normalização para 1.
 
 </div>
+
+[Anterior](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Objetivos) | [Seguinte](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Resultado-Esperados)
