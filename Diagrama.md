@@ -1,3 +1,5 @@
+Abaixo é dado um resumo dos principais conceitos da robótica probabilística com ênfase em Arduíno.
+
 ```mermaid
 graph TD;
     A[Robotica Probabilistica] --> B[Modelagem de Incerteza];
