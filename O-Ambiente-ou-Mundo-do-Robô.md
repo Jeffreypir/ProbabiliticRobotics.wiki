@@ -70,9 +70,9 @@ $$
 bel(x_t) = p(x_t | z_{1:t-1}, u_{1:t})
 $$
 
-A representação $bel(x_t)$ ​é definida como a predição no contexto da filtragem probabilística. A $bel(x_t)$ indica a predição do estado no tempo $t$ com base no estado posterior após a incorporação da medição no tempo $t$. Nesse sentido, o cálculo de $bel(x_t)$ a partir de $bel(x_t)$ será chamado de correção ou atualização de medição.
+A representação $bel(x_t)$ ​é definida como a predição no contexto da filtragem probabilística. A $bel(x_t)$ indica a predição do estado no tempo $t$ com base no estado posterior antes da incorporação da medição no tempo $t$. Nesse sentido, o cálculo de $bel(x_t)$ a partir de $bel(x_t)$ será chamado de correção ou atualização de medição.
 
-Na implementação do algoritmo baseado no cálculo de $bel(x_t)$ a parti $\overline{bel}(x_t)$ utiliza-se abordagem descrita na literatura como Filtro de Bayes (THRUN; BURGARD; DURRANT-WHYTE 2005) como se segue:
+Na implementação do algoritmo baseado no cálculo de $bel(x_t)$ a partir $\overline{bel}(x_t)$ utiliza-se abordagem descrita na literatura como Filtro de Bayes (THRUN; BURGARD; DURRANT-WHYTE 2005) como se segue:
 
 $$
 \begin{aligned}
