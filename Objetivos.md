@@ -1,9 +1,9 @@
 ### Geral
-Implementar e analisar algoritmos probabilísticos/estatísticos por meio da robótica probabilística para melhor adaptabilidade de robôs em diferentes contextos.
+Desenvolver e validar algoritmos probabilísticos e/ou estatísticos para a navegação e tomada de decisão em robôs autônomos, com foco em ambientes dinâmicos e incertezas inerentes a sensores e atuadores.
 
 ### Específicos
-- Programar algoritmos da robótica probabilística em diferentes contextos.
-- Analisar dados para aplicação na adaptação de robôs e automação.
-- Averiguar a utilização da plataforma Arduino como plataforma de prototipagem e estudo de robôs.
+- Modelar incertezas em sensores e atuadores.
+- Simular e validar os algoritmos em ambientes controlados.
+- Demonstrar a viabilidade de soluções implementadas em cenários reais. 
 
 [Anterior](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Introdu%C3%A7%C3%A3o) | [Seguinte](https://github.com/Jeffreypir/ProbabiliticRobotics/wiki/Metodologia)
